@@ -1,3 +1,4 @@
+
 from flask import Flask, render_template, request
 from model import predict_salary
 import matplotlib.pyplot as plt
@@ -34,14 +35,56 @@ def predict():
     years = list(range(11))
     salaries = [predict_salary(y) for y in years]
 
-    plt.figure(figsize=(7, 4))
-    plt.plot(years, salaries, marker="o")
-    plt.xlabel("Years of Experience")
-    plt.ylabel("Predicted Salary (₹)")
-    plt.title("Salary Trend")
-    plt.grid(True)
+    plt.figure(figsize=(10, 5), facecolor="#ffffff")
+    ax = plt.gca()
+    ax.set_facecolor("#ffffff")
+
+    plt.plot(
+        years,
+        salaries,
+        color="#7562d8",
+        linewidth=3,
+        marker="o",
+        markersize=7,
+        markerfacecolor="white",
+        markeredgewidth=2,
+        markeredgecolor="#7562d8"
+    )
+
+    plt.fill_between(
+        years,
+        salaries,
+        color="#a99af0",
+        alpha=0.18
+    )
+
+    plt.title(
+        "Salary Growth Overview",
+        fontsize=17,
+        fontweight="bold",
+        color="#252544",
+        pad=20
+    )
+
+    plt.xlabel("Years of Experience", fontsize=11, color="#555570")
+    plt.ylabel("Estimated Annual Salary (₹)", fontsize=11, color="#555570")
+    plt.xticks(years)
+    plt.grid(axis="y", linestyle="--", alpha=0.2)
+
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.spines["left"].set_visible(False)
+    ax.spines["bottom"].set_color("#dddded")
+
     plt.tight_layout()
-    plt.savefig("static/salary_trend.png")
+
+    plt.savefig(
+        "static/salary_trend.png",
+        dpi=180,
+        bbox_inches="tight",
+        facecolor="white"
+    )
+
     plt.close()
 
     return render_template(
