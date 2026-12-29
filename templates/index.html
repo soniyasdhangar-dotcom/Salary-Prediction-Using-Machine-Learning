@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salary Predictor</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #10172d, #252b50, #39345e);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 25px 7%;
+            font-size: 21px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 55px auto;
+            padding: 20px;
+        }
+
+        .main-card {
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 22px;
+            padding: 45px;
+            text-align: center;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+        }
+
+        .tag {
+            display: inline-block;
+            background: rgba(177, 156, 255, 0.18);
+            color: #c9baff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin: 10px 0;
+        }
+
+        .subtitle {
+            color: #c2c5d8;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        input {
+            width: 100%;
+            max-width: 420px;
+            padding: 16px;
+            border-radius: 10px;
+            border: 1px solid #777394;
+            background: #ffffff;
+            font-size: 16px;
+            margin-bottom: 18px;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            max-width: 420px;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #9275ed, #b49aff);
+            color: #17152b;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            background: rgba(132, 214, 177, 0.12);
+            border: 1px solid rgba(132, 214, 177, 0.3);
+            border-radius: 14px;
+        }
+
+        .result h2 {
+            color: #8ce5bb;
+            font-size: 32px;
+            margin: 5px;
+        }
+
+        .result p {
+            color: #c5d8d0;
+        }
+
+        .details-card {
+            margin-top: 25px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+        }
+
+        .details-card h2 {
+            font-size: 21px;
+            margin-top: 0;
+        }
+
+        .details-card img {
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .history-item {
+            padding: 12px;
+            margin-top: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            color: #e0def0;
+        }
+
+        footer {
+            text-align: center;
+            color: #aaa9c0;
+            padding: 30px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px auto;
+            }
+
+            .main-card {
+                padding: 28px 18px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>Salary Predictor</header>
+
+<div class="container">
+
+    <div class="main-card">
+
+        <span class="tag">MACHINE LEARNING PROJECT</span>
+
+        <h1>Predict Your Salary</h1>
+
+        <p class="subtitle">
+            Discover your estimated salary based on your years of work experience.
+        </p>
+
+        <form action="/predict" method="POST">
+
+            <input
+                type="number"
+                name="experience"
+                placeholder="Enter years of experience"
+                min="0"
+                step="0.1"
+                required
+            >
+
+            <br>
+
+            <button type="submit">Predict My Salary</button>
+
+        </form>
+
+        {% if prediction is not none %}
+        <div class="result">
+
+            <p>Estimated Salary</p>
+
+            <h2>₹{{ prediction }}</h2>
+
+            <p>For {{ experience }} years of experience</p>
+
+        </div>
+        {% endif %}
+
+    </div>
+
+    {% if graph %}
+    <div class="details-card">
+
+        <h2>Salary Trend</h2>
+
+        <img
+            src="{{ url_for('static', filename=graph) }}"
+            alt="Salary Trend Graph"
+        >
+
+    </div>
+
+    <div class="details-card">
+
+        <h2>Recent Predictions</h2>
+
+        {% for item in history %}
+        <div class="history-item">
+            {{ item.experience }} years — ₹{{ item.salary }}
+        </div>
+        {% endfor %}
+
+    </div>
+    {% endif %}
+
+</div>
+
+<footer>
+    Salary Prediction Using Machine Learning
+</footer>
+
+</body>
+</html>
